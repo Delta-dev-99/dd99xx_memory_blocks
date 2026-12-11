@@ -1,0 +1,12 @@
+@PACKAGE_INIT@
+
+# Generated from DD99XX (0.10.0) by tools/export_public; do not edit here: changes are made in DD99XX.
+
+include("${CMAKE_CURRENT_LIST_DIR}/dd99xx_memory_blocksTargets.cmake")
+
+# the name of the same target inside DD99XX
+if(NOT TARGET dd99xx::memory_blocks::hosted)
+    add_library(dd99xx::memory_blocks::hosted ALIAS dd99xx::memory_blocks)
+endif()
+
+check_required_components(dd99xx_memory_blocks)
