@@ -1,5 +1,6 @@
 #pragma once
 
+#include <dd99xx/memory_blocks/library_configuration/assertions.hpp>
 #include <dd99xx/memory_blocks/block.hpp>
 #include <utility>
 
@@ -50,7 +51,7 @@ namespace dd99xx::memory_blocks::inline dd99xx_memory_blocks_v1
         raii_block & operator=(const raii_block &) = delete;
         raii_block & operator=(raii_block && other) noexcept
         {
-            if (this == &other) return *this; // self-move used to deallocate the block it kept
+            DD99XX_MEMORY_BLOCKS_ASSERT(argument_domain, high, "raii_block: self-move-assignment", this != &other);
             if (!empty()) dealloc(get_block());
             dealloc = std::move(other.dealloc);
             block::operator=(std::move(other));

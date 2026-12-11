@@ -64,22 +64,15 @@ int main()
         CHECK(released.base == storage && released.size == 8 && r.empty());
     }
     CHECK(frees == 1);
-    // self-move-assignment keeps the block (it used to free it and keep the dangling block)
-    {
-        mb::raii_block<> r{mb::block{.base = storage, .size = 8}, &count_free};
-        mb::raii_block<> & alias = r;
-        r = std::move(alias);
-        CHECK(!r.empty() && frees == 1);
-    }
-    CHECK(frees == 2);
+    // (self-move-assignment is a precondition violation, asserted)
     // move-assignment frees the block it replaces
     {
         mb::raii_block<> r{mb::block{.base = storage, .size = 8}, &count_free};
         mb::raii_block<> s{mb::block{.base = storage + 8, .size = 8}, &count_free};
         r = std::move(s);
-        CHECK(frees == 3 && r.get_base() == storage + 8 && s.empty());
+        CHECK(frees == 2 && r.get_base() == storage + 8 && s.empty());
     }
-    CHECK(frees == 4);
+    CHECK(frees == 3);
 
     // begin_byte_array returns the block's address, or null for a block without memory
     {

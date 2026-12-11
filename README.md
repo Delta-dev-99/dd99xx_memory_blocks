@@ -42,40 +42,55 @@ The architecture for representing memory:
 
 Names are in namespace `dd99xx::memory_blocks` (versioned as `dd99xx_memory_blocks_v1`), headers under
 `<dd99xx/memory_blocks/...>`; `<dd99xx/memory_blocks/memory_blocks.hpp>` includes them all. It needs a C++23 compiler
-and standard library, and nothing else.
+and standard library, and DD99XX's assertion facility, through which it checks its preconditions.
+
+`dd99xx::memory_blocks` checks its preconditions through
+[DD99XX's assertion facility](https://github.com/Delta-dev-99/dd99xx_assertion), its only dependency.
 
 ### With CMake
 
-From the repository, at a release tag (an installed package is used instead if `find_package` finds one):
+From the repository, at a release tag (an installed package is used instead if `find_package` finds one; the
+dependency is fetched the same way):
 
 ```cmake
 include(FetchContent)
 FetchContent_Declare(
     dd99xx_memory_blocks
     GIT_REPOSITORY https://github.com/Delta-dev-99/dd99xx_memory_blocks.git
-    GIT_TAG v0.5.0
-    FIND_PACKAGE_ARGS 0.5.0 CONFIG
+    GIT_TAG v0.6.0
+    FIND_PACKAGE_ARGS 0.6.0 CONFIG
 )
 FetchContent_MakeAvailable(dd99xx_memory_blocks)
 
 target_link_libraries(my_target PRIVATE dd99xx::memory_blocks)
 ```
 
-Or install it (`cmake -B build && cmake --install build --prefix <prefix>`) and use
-`find_package(dd99xx_memory_blocks 0.5.0 CONFIG REQUIRED)`. CMake 3.24 or newer.
+Or install it (`cmake -B build && cmake --install build --prefix <prefix>`, which also installs the dependency it
+fetched) and use `find_package(dd99xx_memory_blocks 0.6.0 CONFIG REQUIRED)`. CMake 3.24 or newer.
+The assertion settings are CMake cache variables (`DD99XX_ASSERTION_PRESET`, ...).
 
 ### With Bazel
 
 ```starlark
-bazel_dep(name = "dd99xx_memory_blocks", version = "0.5.0")
-git_override(  # until the module is in a registry
+bazel_dep(name = "dd99xx_memory_blocks", version = "0.6.0")
+bazel_dep(name = "dd99xx_assertion", version = "0.5.1")  # to set its build flags
+
+# until the modules are in a registry
+git_override(
     module_name = "dd99xx_memory_blocks",
     remote = "https://github.com/Delta-dev-99/dd99xx_memory_blocks.git",
-    tag = "v0.5.0",
+    tag = "v0.6.0",
+)
+git_override(
+    module_name = "dd99xx_assertion",
+    remote = "https://github.com/Delta-dev-99/dd99xx_assertion.git",
+    tag = "v0.5.1",
 )
 ```
 
-and depend on `@dd99xx_memory_blocks//:memory_blocks`. Bazel 9; build with `--cxxopt=-std=c++23`.
+and depend on `@dd99xx_memory_blocks//:memory_blocks`. Bazel 9; build with `--cxxopt=-std=c++23`. The assertion
+settings are build flags (`--@dd99xx_assertion//:preset=hardened`, ...), which a module can only name if it depends on
+`dd99xx_assertion` directly, hence the second `bazel_dep`.
 
 ### Releases
 

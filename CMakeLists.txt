@@ -1,8 +1,8 @@
-# Generated from DD99XX (0.10.0) by tools/export_public; do not edit here: changes are made in DD99XX.
+# Generated from DD99XX (0.10.2) by tools/export_public; do not edit here: changes are made in DD99XX.
 cmake_minimum_required(VERSION 3.24)
 project(
     dd99xx_memory_blocks
-    VERSION 0.5.0
+    VERSION 0.6.0
     HOMEPAGE_URL "https://github.com/Delta-dev-99/dd99xx_memory_blocks"
     LANGUAGES CXX
 )
@@ -12,6 +12,17 @@ include(CMakePackageConfigHelpers)
 
 option(DD99XX_MEMORY_BLOCKS_TESTS "Build and register the tests of dd99xx_memory_blocks" ${PROJECT_IS_TOP_LEVEL})
 option(DD99XX_MEMORY_BLOCKS_INSTALL "Generate the install rules of dd99xx_memory_blocks" ON)
+# Dependencies: an installed package if find_package() finds one, else the public repository at the release
+# tag. Declaring them first (FetchContent_Declare) in an enclosing project overrides both.
+include(FetchContent)
+FetchContent_Declare(
+    dd99xx_assertion
+    GIT_REPOSITORY https://github.com/Delta-dev-99/dd99xx_assertion.git
+    GIT_TAG v0.5.1
+    GIT_SHALLOW TRUE
+    FIND_PACKAGE_ARGS 0.5.1 CONFIG
+)
+FetchContent_MakeAvailable(dd99xx_assertion)
 
 add_library(dd99xx_memory_blocks INTERFACE)
 add_library(dd99xx::memory_blocks ALIAS dd99xx_memory_blocks)
@@ -21,6 +32,7 @@ target_include_directories(
     dd99xx_memory_blocks INTERFACE "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>" "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>"
 )
 target_compile_features(dd99xx_memory_blocks INTERFACE cxx_std_23)
+target_link_libraries(dd99xx_memory_blocks INTERFACE dd99xx::assertion)
 
 if(DD99XX_MEMORY_BLOCKS_INSTALL)
     set(_config_dir "${CMAKE_INSTALL_LIBDIR}/cmake/dd99xx_memory_blocks")

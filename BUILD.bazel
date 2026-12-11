@@ -1,4 +1,4 @@
-# Generated from DD99XX (0.10.0) by tools/export_public; do not edit here: changes are made in DD99XX.
+# Generated from DD99XX (0.10.2) by tools/export_public; do not edit here: changes are made in DD99XX.
 
 load("//bazel:header_compilation_tests.bzl", "cc_header_compilation_suite", "make_header_map")
 load("@rules_cc//cc:cc_library.bzl", "cc_library")
@@ -15,6 +15,9 @@ cc_library(
     name = "memory_blocks",
     hdrs = glob(["include/**/*.hpp"]),
     strip_include_prefix = "include",
+    deps = [
+        "@dd99xx_assertion//:assertion",
+    ],
 )
 
 alias(
