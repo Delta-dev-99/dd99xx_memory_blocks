@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2022-2026 dd99
+// SPDX-License-Identifier: Apache-2.0
+
 // The memory block vocabulary on its own: it must not need the allocators (this test does not link them).
 #include <dd99xx/memory_blocks/memory_blocks.hpp>
 #include <dd99xx_test/check.hpp>

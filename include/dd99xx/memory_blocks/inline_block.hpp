@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2022-2026 dd99
+// SPDX-License-Identifier: Apache-2.0
+
 #pragma once
 #include <dd99xx/memory_blocks/block.hpp>
 #include <dd99xx/memory_blocks/block_concept.hpp>

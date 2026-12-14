@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2022-2026 dd99
+// SPDX-License-Identifier: Apache-2.0
+
 // Every name of the component is declared in its version namespace (dd99xx_memory_blocks_v1).
 #include <dd99xx/memory_blocks/memory_blocks.hpp>
 #include <dd99xx_test/check.hpp>

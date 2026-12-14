@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2022-2026 dd99
+// SPDX-License-Identifier: Apache-2.0
+
 #pragma once
 // The memory blocks assert through DD99XX's assertion facility (dd99xx/assertion/assertion.hpp), so they are
 // configured, and their failures handled, like every other component's. A failure names the component
