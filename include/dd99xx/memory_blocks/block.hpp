@@ -12,11 +12,12 @@ namespace dd99xx::memory_blocks::inline dd99xx_memory_blocks_v1
     // Described by base address and size in bytes.
     struct block
     {
-        constexpr std::byte * get_base() const noexcept { return base; }
-        constexpr std::size_t get_size() const noexcept { return size; }
-        constexpr std::byte * get_end() const noexcept { return get_base() + get_size(); }
+        // [[gnu::pure]]: these read *this (and `other`) only
+        [[nodiscard, gnu::pure]] constexpr std::byte * get_base() const noexcept { return base; }
+        [[nodiscard, gnu::pure]] constexpr std::size_t get_size() const noexcept { return size; }
+        [[nodiscard, gnu::pure]] constexpr std::byte * get_end() const noexcept { return get_base() + get_size(); }
         
-        constexpr
+        [[nodiscard, gnu::pure]] constexpr
         bool
         contains(const block & other) const noexcept
         {
@@ -26,7 +27,7 @@ namespace dd99xx::memory_blocks::inline dd99xx_memory_blocks_v1
             return (other.get_base() >= get_base()) && (other.get_end() <= get_end());
         }
 
-        constexpr
+        [[nodiscard, gnu::pure]] constexpr
         bool
         contains(const std::byte * ptr) const noexcept
         {

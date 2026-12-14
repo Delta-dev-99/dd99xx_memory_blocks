@@ -57,8 +57,8 @@ include(FetchContent)
 FetchContent_Declare(
     dd99xx_memory_blocks
     GIT_REPOSITORY https://github.com/Delta-dev-99/dd99xx_memory_blocks.git
-    GIT_TAG v0.6.0
-    FIND_PACKAGE_ARGS 0.6.0 CONFIG
+    GIT_TAG v0.6.1
+    FIND_PACKAGE_ARGS 0.6.1 CONFIG
 )
 FetchContent_MakeAvailable(dd99xx_memory_blocks)
 
@@ -66,25 +66,25 @@ target_link_libraries(my_target PRIVATE dd99xx::memory_blocks)
 ```
 
 Or install it (`cmake -B build && cmake --install build --prefix <prefix>`, which also installs the dependency it
-fetched) and use `find_package(dd99xx_memory_blocks 0.6.0 CONFIG REQUIRED)`. CMake 3.24 or newer.
+fetched) and use `find_package(dd99xx_memory_blocks 0.6.1 CONFIG REQUIRED)`. CMake 3.24 or newer.
 The assertion settings are CMake cache variables (`DD99XX_ASSERTION_PRESET`, ...).
 
 ### With Bazel
 
 ```starlark
-bazel_dep(name = "dd99xx_memory_blocks", version = "0.6.0")
-bazel_dep(name = "dd99xx_assertion", version = "0.5.1")  # to set its build flags
+bazel_dep(name = "dd99xx_memory_blocks", version = "0.6.1")
+bazel_dep(name = "dd99xx_assertion", version = "0.5.2")  # to set its build flags
 
 # until the modules are in a registry
 git_override(
     module_name = "dd99xx_memory_blocks",
     remote = "https://github.com/Delta-dev-99/dd99xx_memory_blocks.git",
-    tag = "v0.6.0",
+    tag = "v0.6.1",
 )
 git_override(
     module_name = "dd99xx_assertion",
     remote = "https://github.com/Delta-dev-99/dd99xx_assertion.git",
-    tag = "v0.5.1",
+    tag = "v0.5.2",
 )
 ```
 

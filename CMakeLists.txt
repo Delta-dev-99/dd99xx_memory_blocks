@@ -1,8 +1,8 @@
-# Generated from DD99XX (0.10.2) by tools/export_public; do not edit here: changes are made in DD99XX.
+# Generated from DD99XX (0.11.0) by tools/export_public; do not edit here: changes are made in DD99XX.
 cmake_minimum_required(VERSION 3.24)
 project(
     dd99xx_memory_blocks
-    VERSION 0.6.0
+    VERSION 0.6.1
     HOMEPAGE_URL "https://github.com/Delta-dev-99/dd99xx_memory_blocks"
     LANGUAGES CXX
 )
@@ -18,9 +18,9 @@ include(FetchContent)
 FetchContent_Declare(
     dd99xx_assertion
     GIT_REPOSITORY https://github.com/Delta-dev-99/dd99xx_assertion.git
-    GIT_TAG v0.5.1
+    GIT_TAG v0.5.2
     GIT_SHALLOW TRUE
-    FIND_PACKAGE_ARGS 0.5.1 CONFIG
+    FIND_PACKAGE_ARGS 0.5.2 CONFIG
 )
 FetchContent_MakeAvailable(dd99xx_assertion)
 
